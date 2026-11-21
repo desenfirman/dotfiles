@@ -1,0 +1,64 @@
+# ---------------------------------------------------------------------------
+# Safety net: never let runtime data, secrets or per-machine identity into git.
+# `chezmoi add` refuses to add ignored targets, so a stray `chezmoi add ~/.t3`
+# cannot leak credentials or a 45 MB sqlite file.
+# ---------------------------------------------------------------------------
+
+# T3 Code: runtime state, auth, secrets and machine identity (NEVER sync these)
+.t3/userdata/statev2.sqlite*
+.t3/userdata/secrets
+.t3/userdata/clerk
+.t3/userdata/logs
+.t3/userdata/providers
+.t3/userdata/attachments
+.t3/userdata/browser-artifacts
+.t3/userdata/open*servers
+.t3/userdata/relay-clients
+.t3/userdata/server-browser
+.t3/userdata/antigravity-tmp
+.t3/userdata/environment-id
+.t3/userdata/anonymous-id
+.t3/userdata/usage-host-id
+.t3/userdata/desktop-host-scope
+.t3/userdata/server-runtime.json
+.t3/userdata/server-owner.sqlite*
+.t3/userdata/*.sqlite*
+.t3/userdata/*-shm
+.t3/userdata/*-wal
+.t3/userdata/.compacted-at*
+.t3/userdata/compacted-at-v2
+.t3/userdata/shell-environment-cache.json
+.t3/userdata/model-manifest.json
+.t3/userdata/usage-model-rates.json
+.t3/userdata/usage-scan-cache-*.json
+.t3/userdata/keybindings-migrations
+.t3/userdata/cli-command-first-launch
+.t3/userdata/provider-processes
+.t3/userdata/desktop-last-started-version
+
+# T3 Code: per-machine window geometry, not a shared preference
+.t3/userdata/desktop-settings.json
+
+# T3 Code: machine-local Electron/Chromium profile
+.config/t3code-v2
+.config/t3code-backend-recovery
+
+# chezmoi itself
+.chezmoi.toml
+.chezmoi.toml.tmpl
+
+# Local-only scratch
+creds/*
+!creds/.gitkeep
+backups
+
+# Editor / OS noise
+.DS_Store
+*.swp
+*~
+
+# Note: T3 Code deliberately SYNCED files (do not ignore):
+#   .t3/userdata/settings.json
+#   .t3/userdata/keybindings.json
+#   .t3/userdata/client-settings.json
+#   .t3/userdata/themes/

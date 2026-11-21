@@ -1,0 +1,24 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Local scratch
+backups/
+*.bundle
+*.tar.gz
+
+# Credentials checked out locally, never committed
+creds/*
+!creds/.gitkeep
+.env
+.env.local
+
+# chezmoi machine config
+.chezmoi.toml
+.chezmoi.toml.tmpl
+
+# Large local binary kept out of git; see dotfiles_setup/executable_setup_apps.sh
+dot_local/bin/executable_pomo

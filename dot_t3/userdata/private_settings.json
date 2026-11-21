@@ -1,0 +1,29 @@
+{
+  "favorites": [
+    {
+      "provider": "opencode",
+      "model": "opencode/big-pickle"
+    },
+    {
+      "provider": "opencode",
+      "model": "opencode/deepseek-v4.1-flash-free"
+    },
+    {
+      "provider": "opencode",
+      "model": "litellm-commandcode/cc/deepseek/deepseek-v4.1-flash"
+    }
+  ],
+  "projectSettingsFolded": true,
+  "idleCompaction": "onReturn",
+  "linkedEnvironmentsEnabled": true,
+  "providerInstances": {
+    "opencode": {
+      "driver": "opencode",
+      "enabled": true
+    },
+    "antigravity": {
+      "driver": "antigravity",
+      "enabled": true
+    }
+  }
+}
