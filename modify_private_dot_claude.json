@@ -1,0 +1,3 @@
+#!/bin/sh
+# Merge the shared MCP server list into ~/.claude.json.
+exec python3 "$CHEZMOI_SOURCE_DIR/.chezmoihelpers/ai_mcp_claude.py" "$CHEZMOI_SOURCE_DIR"

@@ -66,6 +66,19 @@
 .config/hypr/.aws
 .config/hypr/.codex
 
+# AI agent MCP runtime state and credentials. The *server list* is shared via
+# .chezmoidata/ai-mcp.json; logins are per-machine and must never be synced.
+# OpenCode: plaintext provider key + OAuth tokens in sqlite + server password
+.config/opencode/service.json
+.config/opencode/*.db*
+.local/share/opencode/
+.local/state/opencode/
+# Codex: account credentials and OAuth store
+.codex/auth.json
+.codex/.credentials.json
+# Claude Code: per-endpoint OAuth sign-ins
+.claude/.credentials.json
+
 # Local-only scratch
 creds/*
 !creds/.gitkeep
@@ -81,3 +94,6 @@ backups
 #   .t3/userdata/keybindings.json
 #   .t3/userdata/client-settings.json
 #   .t3/userdata/themes/
+
+# obsidian-mcp journals its transactions and trash inside the vault
+Documents/Obsidian/**/.obsidian-mcp/

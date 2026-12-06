@@ -8,6 +8,12 @@ curl https://raw.githubusercontent.com/oh-my-fish/oh-my-fish/master/bin/install 
 echo "Applying fish config using chezmoi"
 chezmoi init --apply $github_username
 
+# Shared MCP server list: node + the stdio servers it names. Runs after the
+# first apply so .chezmoidata/ai-mcp.json is already checked out. Without this,
+# the obsidian entry fails to launch on a fresh machine.
+echo "Provisioning MCP server dependencies"
+"${XDG_DATA_HOME:-$HOME/.local/share}/chezmoi/dotfiles_setup/executable_setup_ai_mcp.sh"
+
 echo "Change sh to fish"
 chsh -s $(which fish)
 

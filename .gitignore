@@ -10,6 +10,10 @@ backups/
 *.bundle
 *.tar.gz
 
+# Python bytecode from .chezmoihelpers/ (renderers are run in place)
+__pycache__/
+*.pyc
+
 # Credentials checked out locally, never committed
 creds/*
 !creds/.gitkeep

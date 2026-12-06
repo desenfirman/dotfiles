@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "todoist": {
+      "transport": "http",
+      "url": "https://ai.todoist.net/mcp",
+      "auth": "oauth",
+      "enabled": true
+    },
+    "pluang": {
+      "transport": "http",
+      "url": "https://mcp.pluang.com/mcp",
+      "auth": "oauth",
+      "enabled": true
+    },
+    "obsidian": {
+      "transport": "stdio",
+      "command": [
+        "$HOME/.local/share/nodejs/bin/node",
+        "$HOME/.local/lib/node_modules/obsidian-mcp/dist/main.js",
+        "serve",
+        "--vault",
+        "notes=$HOME/Documents/Obsidian/super-umbrella"
+      ],
+      "auth": "none",
+      "enabled": true
+    }
+  }
+}

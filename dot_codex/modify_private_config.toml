@@ -1,0 +1,3 @@
+#!/bin/sh
+# Splice the shared MCP server list into Codex's config.
+exec python3 "$CHEZMOI_SOURCE_DIR/.chezmoihelpers/ai_mcp_codex.py" "$CHEZMOI_SOURCE_DIR"

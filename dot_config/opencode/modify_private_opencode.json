@@ -1,0 +1,3 @@
+#!/bin/sh
+# Merge the shared MCP server list into OpenCode's config.
+exec python3 "$CHEZMOI_SOURCE_DIR/.chezmoihelpers/ai_mcp_opencode.py" "$CHEZMOI_SOURCE_DIR"
