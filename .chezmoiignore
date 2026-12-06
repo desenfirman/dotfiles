@@ -53,6 +53,19 @@
 # (.chezmoi.toml.tmpl in the source dir IS tracked — that is the template.)
 .config/chezmoi/chezmoi.toml
 
+# HyprMod writes this per-machine: it hardcodes this host's monitor port
+# names and positions, so syncing it would misplace outputs elsewhere.
+# hyprland.lua loads it with pcall() so a missing file is harmless.
+.config/hypr/hyprland-gui.lua
+
+# Hyprland runtime state / editor backups
+.config/hypr/hyprland.lua.bak.*
+.config/hypr/hyprmod
+.config/hypr/.git
+.config/hypr/.agents
+.config/hypr/.aws
+.config/hypr/.codex
+
 # Local-only scratch
 creds/*
 !creds/.gitkeep
