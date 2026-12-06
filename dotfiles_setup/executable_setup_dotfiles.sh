@@ -14,6 +14,12 @@ chezmoi init --apply $github_username
 echo "Provisioning MCP server dependencies"
 "${XDG_DATA_HOME:-$HOME/.local/share}/chezmoi/dotfiles_setup/executable_setup_ai_mcp.sh"
 
+# GitHub CLI: T3 Code shells out to `gh auth token` for pull requests, checks and
+# reviews. This only installs the binary; the login is per machine and is left to
+# the user (gh auth login), never synced from this repo.
+echo "Provisioning GitHub CLI"
+"${XDG_DATA_HOME:-$HOME/.local/share}/chezmoi/dotfiles_setup/executable_setup_github_cli.sh"
+
 echo "Change sh to fish"
 chsh -s $(which fish)
 

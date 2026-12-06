@@ -78,6 +78,10 @@
 .codex/.credentials.json
 # Claude Code: per-endpoint OAuth sign-ins
 .claude/.credentials.json
+# GitHub CLI: holds the OAuth token T3 Code reads for pull requests.
+# The gh binary is provisioned by dotfiles_setup/setup_github_cli.sh;
+# the login itself is per machine.
+.config/gh/
 
 # Local-only scratch
 creds/*

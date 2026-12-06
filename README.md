@@ -12,6 +12,7 @@ Personal dotfiles, managed with [chezmoi](https://chezmoi.io).
 | Shared MCP servers | `.chezmoidata/ai-mcp.json` (see below) |
 | Shared agent instructions | `dot_config/ai/AGENTS.md`, `dot_config/ai/personal.md` |
 | T3 Code preferences | `dot_t3/userdata/` |
+| GitHub CLI for pull requests (per-machine login) | `dotfiles_setup/executable_setup_github_cli.sh` |
 | Bootstrap & helper scripts | `dotfiles_setup/`, `dot_local/bin/` |
 
 ## Bootstrap a new machine
@@ -188,6 +189,41 @@ Credentials live in `~/.local/share/opencode/` (sqlite), `~/.codex/` and
 
 Obsidian Sync/Publish is **not** part of this list. The `ob` headless CLI handles
 that separately; it is not an MCP server and cannot be one.
+
+## GitHub CLI (`gh`) — pull requests in T3 Code
+
+T3 Code has no GitHub token of its own. On every pull-request, check and review
+read it shells out to `gh auth token`, so **the `gh` CLI and its login are the
+whole integration**. A machine without them shows "No GitHub credential on the
+server. Set GH_TOKEN, or install the GitHub CLI and run `gh auth login`."
+
+`gh` is installed into `~/.local/share/gh/gh` (no root) and symlinked to
+`~/.local/bin/gh`, which is already on the `PATH` the T3 Code server inherits:
+
+```sh
+./dotfiles_setup/executable_setup_github_cli.sh
+```
+
+The script is idempotent and only installs the binary. The **login is per machine
+and is never synced** — `~/.config/gh/hosts.yml` holds the OAuth token, and it is
+excluded by `.chezmoiignore`. Sign in once per machine:
+
+```sh
+gh auth login --hostname github.com --git-protocol ssh --web
+```
+
+`--git-protocol ssh` matches the keys under `~/.ssh` and the `git@github.com:`
+remotes this repo uses. After that, T3 Code picks the token up on the next read;
+no restart and no entry in `settings.json` is needed. Verify with:
+
+```sh
+gh auth status
+gh auth token --hostname github.com >/dev/null && echo "T3 Code can read PRs"
+```
+
+Prefer `GH_TOKEN` instead? Export it in the environment the T3 Code server is
+started from; T3 Code reads `GH_TOKEN`/`GITHUB_TOKEN` before falling back to `gh`.
+Do not put it in this repo or in `settings.json`.
 
 ## Secrets
 
