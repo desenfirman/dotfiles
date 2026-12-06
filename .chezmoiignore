@@ -43,9 +43,9 @@
 .config/t3code-v2
 .config/t3code-backend-recovery
 
-# chezmoi itself
-.chezmoi.toml
-.chezmoi.toml.tmpl
+# chezmoi's rendered config: per-machine answers, never shared.
+# (.chezmoi.toml.tmpl in the source dir IS tracked — that is the template.)
+.config/chezmoi/chezmoi.toml
 
 # Local-only scratch
 creds/*
