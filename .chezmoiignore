@@ -43,6 +43,12 @@
 .config/t3code-v2
 .config/t3code-backend-recovery
 
+# SSH keys: private material must never reach git.
+.ssh/id_*
+.ssh/*.pem
+.ssh/agent
+.ssh/sockets
+
 # chezmoi's rendered config: per-machine answers, never shared.
 # (.chezmoi.toml.tmpl in the source dir IS tracked — that is the template.)
 .config/chezmoi/chezmoi.toml
