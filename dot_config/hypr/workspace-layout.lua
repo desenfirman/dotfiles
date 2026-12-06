@@ -5,21 +5,31 @@
 --   6 7        -> second monitor
 --   8 9        -> third monitor
 --
--- The slots are ordinal, not tied to a specific port:
---   * primary prefers the Lenovo S27e-20 (matched by description, so the
---     port name can change) and otherwise falls back to the first
---     connected monitor.
---   * second prefers the internal laptop panel (AU Optronics / eDP-1).
---   * third prefers the LG 16EN33.
+-- OWNERSHIP
+--   Monitor geometry (position, mode, rotation, scale, which output is
+--   main) is owned by HyprMod's Monitors page, written to
+--   hyprland-gui.lua. Arrange displays there; this file never moves,
+--   rotates or re-enables an output.
 --
--- If a slot's monitor is missing (unplugged, or a different model was
--- connected instead), that slot's workspaces cascade to the previous one
--- instead of becoming unreachable:
---   third -> second -> primary, and second -> primary.
+--   This file owns only which workspaces belong to which slot, and it
+--   tracks the *device*, not its position: re-arranging monitors in
+--   HyprMod keeps workspaces on the same physical screen.
 --
--- The layout is re-applied whenever a monitor is added or removed, so
--- workspaces 6,7 stay on "the second monitor" and 8,9 on "the third one"
--- even when the screens or their port names change.
+-- SLOT RESOLUTION
+--   Slots are matched by EDID description, so a display keeps its slot
+--   when it is plugged into a different port. A slot's workspaces
+--   cascade to the previous slot when its monitor is absent or disabled,
+--   so they stay reachable instead of stranding on a disconnected output:
+--     third -> second -> primary, and second -> primary.
+--
+-- ADDING A NEW MONITOR
+--   1. Arrange it in HyprMod's Monitors page (position, rotation, main).
+--   2. It appears immediately: any slot without its usual monitor takes
+--      the new one, so 6,7 and 8,9 keep working with no edit here.
+--   3. For a fixed slot, add its description to PREF below. Run
+--      `hyprctl monitors` and copy the "description:" line, e.g.
+--        primary = { "S27e-20", "Lenovo" },
+--   then reload: hyprctl reload
 -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
 
 -- Preference lists. Matched case-insensitively against the monitor
@@ -28,12 +38,6 @@ local PREF = {
     primary = { "S27e-20", "Lenovo" },
     second  = { "AU Optronics", "eDP-1" },
     third   = { "16EN33", "LG Electronics" },
-}
-
--- Rotated outputs. Physical panel turned 90 degrees (transform 3 = 270).
-local ROTATION = {
-    { pattern = "16EN33", transform = 3 },
-    { pattern = "LG Electronics", transform = 3 },
 }
 
 local SLOTS = {
@@ -61,26 +65,8 @@ local function matches(monitor, patterns)
     return false
 end
 
-local function rotation_for(monitor)
-    for _, rule in ipairs(ROTATION) do
-        if haystack(monitor):find(rule.pattern:lower(), 1, true) then
-            return rule.transform
-        end
-    end
-    return 0
-end
-
--- Logical size after applying the rotation we are about to set.
-local function logical_size(monitor)
-    local width, height = monitor.width or 0, monitor.height or 0
-    local transform = rotation_for(monitor)
-    if transform == 1 or transform == 3 then
-        width, height = height, width
-    end
-    return width, height
-end
-
--- Every real output, sorted by name for a deterministic fallback order.
+-- Enabled outputs only. A monitor disabled in HyprMod is intentionally
+-- treated as absent, so its slot cascades and is never re-enabled here.
 local function real_monitors()
     local monitors = {}
     for _, monitor in ipairs(hl.get_monitors()) do
@@ -101,17 +87,6 @@ local function take(monitors, patterns)
         end
     end
     return nil
-end
-
-local function place(monitor, x, y)
-    hl.monitor({
-        output    = monitor.name,
-        mode      = "preferred",
-        position  = string.format("%dx%d", math.floor(x), math.floor(y)),
-        scale     = 1,
-        transform = rotation_for(monitor),
-        cm        = "srgb",
-    })
 end
 
 local function apply_rules(targets)
@@ -199,17 +174,6 @@ local function apply_layout()
     end
     if not third then
         third = table.remove(monitors, 1)
-    end
-
-    -- Position: primary at the origin, second to its right, third to its left.
-    place(primary, 0, 0)
-
-    if second then
-        place(second, logical_size(primary), 0)
-    end
-
-    if third then
-        place(third, -logical_size(third), 0)
     end
 
     -- Cascade missing slots so their workspaces stay reachable.
