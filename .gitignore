@@ -16,9 +16,8 @@ creds/*
 .env
 .env.local
 
-# chezmoi machine config
-.chezmoi.toml
-.chezmoi.toml.tmpl
+# chezmoi machine config (rendered answers live in ~/.config/chezmoi,
+# which .chezmoiignore already excludes; the .tmpl source IS tracked)
 
 # Large local binary kept out of git; see dotfiles_setup/executable_setup_apps.sh
 dot_local/bin/executable_pomo

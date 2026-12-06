@@ -1,0 +1,10 @@
+{{- $name := promptStringOnce . "name" "Your full name" -}}
+{{- $email := promptStringOnce . "email" "Your email (used for git commits)" -}}
+{{- $editor := promptStringOnce . "editor" "Default editor" "vi" -}}
+
+# Written by chezmoi init. Not tracked by git (see .chezmoiignore).
+# Templates in this repo read these values as .name, .email, .editor.
+[data]
+	name = {{ $name | quote }}
+	email = {{ $email | quote }}
+	editor = {{ $editor | quote }}
